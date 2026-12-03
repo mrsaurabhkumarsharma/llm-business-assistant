@@ -1,0 +1,5 @@
+date,region,orders,revenue,complaints
+2026-01-01,North,120,240000,3
+2026-01-02,North,135,270000,2
+2026-01-01,South,90,171000,5
+2026-01-02,South,95,180500,1
