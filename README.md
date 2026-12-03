@@ -1,45 +1,19 @@
 # LLM Business Assistant
 
-An assistant built on large language models that answers team questions, drafts replies and summarises reports in plain language, so people get answers from company data without waiting for an analyst.
+An assistant that answers team questions, drafts customer replies and summarises reports, with a swappable model provider (OpenAI or Gemini).
 
-> The source code is not public. This repository documents how the system works. A live walkthrough is available on request.
+> **Demo project.** `data/reports.csv` is made-up sample data. The default provider is a mock so the demo runs offline with no API key. It is a small demo of the design, not production code.
 
-## Features
-
-- Built on the **OpenAI and Gemini APIs**
-- Reads from company sheets and reports
-- Answers questions such as "Sales this week vs last?" in plain language
-- Drafts replies and report summaries in seconds
-
-## How it works
+## Run
 
 ```
-Team question
-     |
-     v
-Python service  ->  fetch the relevant data from Sheets / reports
-     |
-     v
-LLM (OpenAI or Gemini) with the data as context
-     |
-     v
-Plain-language answer, draft reply or summary
+python assistant.py                      # mock provider
+LLM_PROVIDER=openai OPENAI_API_KEY=... python assistant.py
+LLM_PROVIDER=gemini GEMINI_API_KEY=... python assistant.py
+python -m unittest discover -s tests
 ```
 
-## Tech stack
-
-Python, OpenAI API, Gemini API, prompt engineering, Google Sheets, Google Apps Script
-
-## My role
-
-I designed and built the assistant: data access, prompts, model calls and the answer format.
-
-## Related
-
-- [RAG knowledge search](https://github.com/mrsaurabhkumarsharma/rag-knowledge-search)
-- [AI follow-up agents](https://github.com/mrsaurabhkumarsharma/ai-followup-agents)
-
-## Author
-
-**Saurabh Kumar Sharma**, Automation Specialist  
-[Portfolio](https://mrsaurabhkumarsharma.github.io) · [LinkedIn](https://www.linkedin.com/in/saurabh-sharma-7aa432416) · mrsaurabhkumarsharma@gmail.com
+## Design
+- `get_provider()` picks the model from `LLM_PROVIDER`.
+- `summarise`, `draft_reply`, `ask` build a prompt from the data and call the provider.
+- Keys come from environment variables only, never from the code.
